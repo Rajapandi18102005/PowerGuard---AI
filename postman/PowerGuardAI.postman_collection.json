@@ -1,0 +1,20 @@
+{
+  "info": {
+    "name": "PowerGuard AI Prototype",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080/api/v1"}],
+  "item": [
+    {"name": "List Labs", "request": {"method": "GET", "url": "{{baseUrl}}/labs"}},
+    {"name": "Dashboard Summary", "request": {"method": "GET", "url": "{{baseUrl}}/dashboard/summary"}},
+    {"name": "Start Simulator", "request": {"method": "POST", "url": "{{baseUrl}}/simulator/start"}},
+    {"name": "Stop Simulator", "request": {"method": "POST", "url": "{{baseUrl}}/simulator/stop"}},
+    {"name": "Check Simulator", "request": {"method": "GET", "url": "{{baseUrl}}/simulator/status"}},
+    {"name": "Recent Lab 1 Readings", "request": {"method": "GET", "url": "{{baseUrl}}/readings?labCode=LAB-01"}},
+    {"name": "Add Manual Reading", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"labCode\": \"LAB-01\",\n  \"powerW\": 920,\n  \"energyKwh\": 0.23\n}"}, "url": "{{baseUrl}}/readings/manual"}},
+    {"name": "Enable Lab 2 Anomaly Scenario", "request": {"method": "POST", "url": "{{baseUrl}}/simulator/anomaly/LAB-02?enabled=true"}},
+    {"name": "Disable Lab 2 Anomaly Scenario", "request": {"method": "POST", "url": "{{baseUrl}}/simulator/anomaly/LAB-02?enabled=false"}},
+    {"name": "Run Lab 2 Anomaly Analysis", "request": {"method": "GET", "url": "{{baseUrl}}/analytics/LAB-02/anomaly"}},
+    {"name": "Forecast Lab 2 Next Hour", "request": {"method": "GET", "url": "{{baseUrl}}/analytics/LAB-02/forecast"}}
+  ]
+}
